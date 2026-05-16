@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مجلد الإنقاذ الذهبي - الفصل السابع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #FFD700;
+  --gold-dark: #B8860B;
+  --gold-light: #FFF3B0;
+  --gold-neon: #FFE033;
+  --cream: #FFFDF0;
+  --pink-soft: #FFF0F5;
+  --rose: #FFB6C1;
+  --white: #FFFFFF;
+  --text-dark: #2C1A00;
+  --text-mid: #5C3D00;
+  --glow: 0 0 16px 4px #FFD70088, 0 0 32px 8px #FFD70044;
+  --glow-strong: 0 0 24px 8px #FFD700CC, 0 0 48px 16px #FFD70066;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cairo', 'Amiri', serif;
+  background: linear-gradient(135deg, #1a0a00 0%, #3d1f00 30%, #1a0a00 60%, #2a1200 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 20%, #FFD70022 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 80%, #FFD70015 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 50%, #B8860B11 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #FFD700;
+  border-radius: 50%;
+  animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+  opacity: 0;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  padding: 32px 20px 24px;
+  background: linear-gradient(135deg, #2C1A00 0%, #5C3D00 50%, #2C1A00 100%);
+  border: 3px solid var(--gold);
+  border-radius: 24px;
+  box-shadow: var(--glow-strong), inset 0 0 60px #FFD70011;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #FFD700, #B8860B, #FFD700, #FFF3B0, #FFD700);
+  border-radius: 24px;
+  z-index: -1;
+  animation: borderGlow 3s linear infinite;
+  background-size: 300% 300%;
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.warning-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #FFD700, #B8860B);
+  color: #2C1A00;
+  font-weight: 900;
+  font-size: 0.75rem;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+  box-shadow: var(--glow);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: var(--glow); }
+  50% { transform: scale(1.04); box-shadow: var(--glow-strong); }
+}
+
+.header h1 {
+  font-size: clamp(1.15rem, 4vw, 1.7rem);
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 0 0 20px #FFD700, 0 0 40px #FFD70088, 2px 2px 0 #5C3D00;
+  line-height: 1.5;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { text-shadow: 0 0 20px #FFD700, 0 0 40px #FFD70088, 2px 2px 0 #5C3D00; }
+  50% { text-shadow: 0 0 30px #FFF3B0, 0 0 60px #FFD700, 2px 2px 0 #5C3D00; }
+}
+
+.header-sub {
+  font-size: 0.85rem;
+  color: var(--rose);
+  margin-top: 8px;
+}
+
+/* PROGRESS BAR */
+.progress-section {
+  background: linear-gradient(135deg, #2C1A00, #3d1f00);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--glow);
+}
+
+.progress-title {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.progress-bar-wrap {
+  background: #1a0a00;
+  border-radius: 20px;
+  height: 14px;
+  overflow: hidden;
+  border: 1px solid var(--gold-dark);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #B8860B, #FFD700, #FFF3B0, #FFD700);
+  border-radius: 20px;
+  transition: width 0.6s ease;
+  background-size: 200% 100%;
+  animation: progressShine 2s linear infinite;
+}
+
+@keyframes progressShine {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.progress-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--gold-light);
+  font-size: 0.78rem;
+}
+
+/* NAV TABS */
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  flex: 1;
+  min-width: 100px;
+  padding: 10px 8px;
+  background: linear-gradient(135deg, #2C1A00, #3d1f00);
+  border: 2px solid var(--gold-dark);
+  border-radius: 12px;
+  color: var(--gold-light);
+  font-family: 'Cairo', serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.nav-tab:hover, .nav-tab.active {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #2C1A00;
+  border-color: var(--gold);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+/* SECTIONS */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+  animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* OBSTACLE CARDS */
+.obstacle-card {
+  background: linear-gradient(135deg, #FFFDF0 0%, #FFF8DC 50%, #FFFACD 100%);
+  border: 3px solid var(--gold);
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--glow), 0 8px 32px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.obstacle-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #FFD700, #FFF3B0, #B8860B, #FFD700);
+  animation: topBar 3s linear infinite;
+  background-size: 200%;
+}
+
+@keyframes topBar {
+  0% { background-position: 0%; }
+  100% { background-position: 200%; }
+}
+
+.obstacle-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.obstacle-num {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #2C1A00;
+  font-weight: 900;
+  font-size: 1.1rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--glow);
+  flex-shrink: 0;
+}
+
+.obstacle-title {
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 900;
+  color: #2C1A00;
+  flex: 1;
+}
+
+.subtitle-badge {
+  background: linear-gradient(135deg, #FFB6C1, #FF8FAB);
+  color: #5C0030;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 12px;
+  border: 1px solid #FF8FAB;
+}
+
+.obstacle-body {
+  font-size: 0.92rem;
+  line-height: 2;
+  color: var(--text-mid);
+}
+
+.obstacle-body p {
+  margin-bottom: 10px;
+}
+
+.highlight-box {
+  background: linear-gradient(135deg, #FFF3B0, #FFE066);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  box-shadow: 0 0 10px #FFD70044;
+}
+
+.highlight-box strong {
+  color: #5C3D00;
+  font-size: 0.95rem;
+}
+
+.examples-title {
+  font-weight: 900;
+  color: #B8860B;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.example-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+  background: rgba(255,215,0,0.1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border-right: 4px solid var(--gold);
+}
+
+.example-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.example-text {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-mid);
+}
+
+.source-list {
+  list-style: none;
+}
+
+.source-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: rgba(255,215,0,0.1);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  border-right: 3px solid var(--gold-dark);
+}
+
+.critical-note {
+  background: linear-gradient(135deg, #FFE0E0, #FFCCD5);
+  border: 2px solid #FF6B8A;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: #5C0030;
+  font-weight: 600;
+}
+
+/* QUESTIONS SECTION */
+.questions-header {
+  background: linear-gradient(135deg, #2C1A00, #5C3D00);
+  border: 3px solid var(--gold);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 24px;
+  box-shadow: var(--glow-strong);
+}
+
+.questions-header h2 {
+  color: var(--gold);
+  font-size: clamp(1rem, 3.5vw, 1.4rem);
+  font-weight: 900;
+  text-shadow: 0 0 20px #FFD700;
+}
+
+.questions-header p {
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.q-filter {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.q-filter-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px;
+  background: linear-gradient(135deg, #2C1A00, #3d1f00);
+  border: 2px solid var(--gold-dark);
+  border-radius: 12px;
+  color: var(--gold-light);
+  font-family: 'Cairo', serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.q-filter-btn:hover, .q-filter-btn.active {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #2C1A00;
+  box-shadow: var(--glow);
+}
+
+.question-card {
+  background: linear-gradient(135deg, #FFFDF0, #FFF8DC);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(184,134,11,0.2);
+  transition: box-shadow 0.3s;
+}
+
+.question-card:hover {
+  box-shadow: var(--glow);
+}
+
+.q-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.q-num {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #2C1A00;
+  font-weight: 900;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px #FFD70066;
+}
+
+.q-type-badge {
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.q-type-badge.tf {
+  background: linear-gradient(135deg, #B3E5FC, #81D4FA);
+  color: #01579B;
+  border: 1px solid #81D4FA;
+}
+
+.q-type-badge.mc {
+  background: linear-gradient(135deg, #C8E6C9, #A5D6A7);
+  color: #1B5E20;
+  border: 1px solid #A5D6A7;
+}
+
+.q-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.q-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-right: 8px;
+}
+
+.q-option {
+  background: rgba(255,215,0,0.08);
+  border: 1px solid var(--gold-dark);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.q-option:hover {
+  background: rgba(255,215,0,0.2);
+  border-color: var(--gold);
+  transform: translateX(-4px);
+}
+
+.reveal-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+  border: none;
+  border-radius: 12px;
+  color: #2C1A00;
+  font-family: 'Cairo', serif;
+  font-size: 0.9rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px #FFD70044;
+  background-size: 200% 100%;
+  animation: btnShine 3s linear infinite;
+}
+
+@keyframes btnShine {
+  0% { background-position: 0%; }
+  100% { background-position: 200%; }
+}
+
+.reveal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow);
+}
+
+.answer-box {
+  display: none;
+  margin-top: 14px;
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+  border: 2px solid #4CAF50;
+  border-radius: 12px;
+  padding: 14px 16px;
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.answer-box.visible {
+  display: block;
+}
+
+.answer-label {
+  font-weight: 900;
+  color: #1B5E20;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.answer-correct {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #2E7D32;
+  margin-bottom: 6px;
+}
+
+.answer-explanation {
+  font-size: 0.83rem;
+  color: #1B5E20;
+  line-height: 1.7;
+}
+
+/* HIDDEN/VISIBLE */
+.hidden { display: none !important; }
+
+/* SUMMARY BOX */
+.summary-box {
+  background: linear-gradient(135deg, #2C1A00, #3d1f00);
+  border: 3px solid var(--gold);
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--glow-strong);
+}
+
+.summary-box h2 {
+  color: var(--gold);
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+  text-align: center;
+  text-shadow: 0 0 20px #FFD700;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.summary-item {
+  background: linear-gradient(135deg, #FFFDF0, #FFF8DC);
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+
+.summary-item-title {
+  font-weight: 900;
+  color: var(--text-dark);
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+
+.summary-item-key {
+  font-size: 0.8rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.footer-note {
+  text-align: center;
+  padding: 20px;
+  color: var(--gold-light);
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1a0a00; }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+@media (max-width: 480px) {
+  .container { padding: 10px; }
+  .obstacle-card { padding: 16px 14px; }
+  .question-card { padding: 14px; }
+  .nav-tabs { gap: 6px; }
+  .nav-tab { font-size: 0.72rem; padding: 8px 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="warning-badge">⚠️ مجلد الإنقاذ الذهبي الرسمي ⚠️</div>
+    <h1>🏆 مجلد الإنقاذ الذهبي: الفصل السابع<br>عقبات التفكير النقدي — كاملاً للفاينل! 🏆</h1>
+    <p class="header-sub">✨ كل ما تحتاجه الطلاب في مكان واحد — شرح موسوعي + 80 سؤالاً تفاعلياً ✨</p>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-section">
+    <div class="progress-title">🎯 تقدم الإجابات على الأسئلة</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+    <div class="progress-stats">
+      <span id="progressText">0 / 80 سؤال تم كشف إجابته</span>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('content')">📚 الشرح الكامل</button>
+    <button class="nav-tab" onclick="showSection('summary')">📋 ملخص سريع</button>
+    <button class="nav-tab" onclick="showSection('questions')">❓ بنك الأسئلة (80)</button>
+  </div>
+
+  <!-- ===== CONTENT SECTION ===== -->
+  <div class="section active" id="section-content">
+
+    <!-- OBSTACLE 1 -->
+    <div class="obstacle-card">
+      <div class="obstacle-header">
+        <div class="obstacle-num">١</div>
+        <div class="obstacle-title">الموروث الثقافي</div>
+        <div class="subtitle-badge">🎭 المقلِّد: جسد بلا رأس</div>
+      </div>
+      <div class="obstacle-body">
+        <div class="highlight-box">
+          <strong>📌 التعريف:</strong> الموروث الثقافي لأي مجتمع هو حصيلة العادات والتقاليد والقيم المتعارف عليها، والتي تشكّل ثقافة المجتمع وأفكاره وقوانينه والتي تتوارثها الأجيال جيلاً بعد جيل.
+        </div>
+        <p>على الرغم من أهمية الموروث الثقافي في <strong>الحفاظ على هوية وتاريخية المجتمع</strong>، إلا أن هذا الموروث كثيراً ما يتغافل عن عوامل معينة مثل:</p>
+        <div class="example-item"><div class="example-icon">🗺️</div><div class="example-text"><strong>اختلاف المكان:</strong> ما يصلح في بيئة قد لا يصلح في بيئة أخرى مختلفة تمامًا.</div></div>
+        <div class="example-item"><div class="example-icon">⏳</div><div class="example-text"><strong>اختلاف الزمان:</strong> ما كان صحيحاً بالأمس قد يكون غير ملائم اليوم مع تغير الظروف والأحوال.</div></div>
+        <div class="example-item"><div class="example-icon">🌐</div><div class="example-text"><strong>اختلاف المعتقدات والأشكال الاجتماعية:</strong> تنوع المجتمعات وتعدد طرق تنظيم الحياة الاجتماعية.</div></div>
+        <div class="highlight-box" style="background: linear-gradient(135deg,#FFE0E0,#FFCCD5); border-color:#FF6B8A;">
+          <strong>⚠️ الخطر الكبير:</strong> القبول الأعمى للموروث الثقافي يؤدي إلى <strong>"الإدراك الانتقائي"</strong>، أي رؤية فقط ما نريد رؤيته، وتجاهل كل ما يخالف الموروث حتى لو كانت الحقيقة أمامنا.
+        </div>
+        <div class="highlight-box">
+          <strong>💡 التفكير النقدي يتطلب:</strong> الموضوعية الكاملة، وفحص الأدلة والحجج بعين محايدة بعيداً عن التعصب للموروث، والاستعداد لتغيير الرأي عند وجود دليل مقنع.
+        </div>
+        <div class="critical-note">⛔ الشخص الذي يقبل كل موروثه بلا نقد هو كـ"جسد بلا رأس" — يتبع دون أن يفكر!</div>
+      </div>
+    </div>
+
+    <!-- OBSTACLE 2 -->
+    <div class="obstacle-card">
+      <div class="obstacle-header">
+        <div class="obstacle-num">٢</div>
+        <div class="obstacle-title">التفكير الخرافي</div>
+      </div>
+      <div class="obstacle-body">
+        <div class="highlight-box">
+          <strong>📌 التعريف:</strong> هو النمط من التفكير الذي يُقدم تفسيرات وحلولاً وهمية للظواهر الموجودة في حياتنا اليومية، بمعنى آخر: أن الأسباب أو العلل التي يستخدمها الإنسان في تفسير الظاهرة <strong>لا ترتبط ارتباطاً أصيلاً بالمشكلة</strong> التي يحاول تفسيرها أو إيجاد حل لها.
+        </div>
+        <div class="examples-title">🌟 الأمثلة الست الواردة في الكتاب على التفكير الخرافي في حياتنا:</div>
+        <div class="example-item"><div class="example-icon">👟</div><div class="example-text"><strong>الحذاء المقلوب:</strong> من الناس من يعتقد أنه لو وجد الحذاء مقلوباً فإن ذلك يسبب له النحس والاكتئاب والمصائب، فيجده عندما يجد الحذاء مقلوباً يعدله على الفور.</div></div>
+        <div class="example-item"><div class="example-icon">🔵</div><div class="example-text"><strong>الخرز الأزرق والملح:</strong> من يؤمن بما يسمى "بالأعمال" فيجدهم يعلقون الخرز الأزرق وينثرون الملح على عتبة الباب ظناً منهم أن ذلك يحمي من الحسد والشرور.</div></div>
+        <div class="example-item"><div class="example-icon">✂️</div><div class="example-text"><strong>اللعب بالمقص:</strong> من يقول إن اللعب بالمقص وفتحه وغلقه على مصراعيه فإنه بذلك يسبب خلافاً واشتباكاً وخصاماً في بيته.</div></div>
+        <div class="example-item"><div class="example-icon">🐈‍⬛</div><div class="example-text"><strong>القطة السوداء:</strong> هناك من يعتقد أن رؤيته للقطة السوداء تجلب له سوء الحظ وتنذر بيوم سيء قادم.</div></div>
+        <div class="example-item"><div class="example-icon">👗</div><div class="example-text"><strong>الملابس والحظ:</strong> هناك من يربط بين لبس ملابس معينة وبين الحظ الموفور أو سوء الحظ وإقبال الأمور وإدبارها.</div></div>
+        <div class="example-item"><div class="example-icon">☕</div><div class="example-text"><strong>قراءة الفنجان والكف:</strong> هناك من يلجأ إلى قراءة الفنجان وكذلك قراءة الكف للتنبؤ بالمستقبل وكشف الغيب.</div></div>
+        <div class="critical-note">⛔ التفكير الخرافي يعطّل العقل ويمنع الوصول إلى الحلول الحقيقية القائمة على العلم والمنطق!</div>
+      </div>
+    </div>
+
+    <!-- OBSTACLE 3 -->
+    <div class="obstacle-card">
+      <div class="obstacle-header">
+        <div class="obstacle-num">٣</div>
+        <div class="obstacle-title">التفكير الأناني "الأنانية"</div>
+      </div>
+      <div class="obstacle-body">
+        <div class="highlight-box">
+          <strong>📌 الخصيصة الأساسية:</strong> يمكننا القول أننا <strong>لا نستطيع أن ندرك بشكل واضح أنانية تفكيرنا لدينا</strong> إلا إذا تدربنا على القيام بذلك. فنحن لا نعترف بطبيعة الحال بأنانية الافتراضات لدينا.
+        </div>
+        <div class="example-item"><div class="example-icon">🧠</div><div class="example-text"><strong>أنانية الطريقة في التعامل مع المعلومات:</strong> نميل إلى تقبّل المعلومات التي تتوافق مع معتقداتنا وأهوائنا، ورفض ما يخالفها.</div></div>
+        <div class="example-item"><div class="example-icon">🔍</div><div class="example-text"><strong>أنانية تفسير البيانات:</strong> نفسر نفس البيانات بطريقة تخدم وجهات نظرنا المسبقة وأغراضنا الشخصية.</div></div>
+        <div class="highlight-box" style="background: linear-gradient(135deg,#FFE0E0,#FFCCD5); border-color:#FF6B8A;">
+          <strong>⚠️ العلة الكبرى:</strong> السبب في الأنانية الفكرية أن كثيراً منا <strong>يستخدم المعايير النفسية وليست العقلانية</strong> في الحكم على الأمور، أي يحكم وفق ما يريح نفسه لا وفق ما تقتضيه الموضوعية.
+        </div>
+        <div class="highlight-box">
+          <strong>💡 مثال توضيحي:</strong> "هذا الرأي صحيح لأنه يتفق مع وجهة نظري" — هذه الجملة تكشف التفكير الأناني بوضوح؛ إذ يُقبَل الرأي لأنه يوافق الهوى، لا لأنه مدعوم بالحجج والأدلة.
+        </div>
+        <p><strong>ومثال التقليد الأعمى:</strong> قبول ما يقوله شخص ما بالكامل فقط لأنه من مجموعتنا أو يتشابه معنا، بينما نرفض نفس الفكرة تماماً إذا صدرت من شخص نختلف معه.</p>
+        <div class="critical-note">⛔ الأنانية الفكرية تجعلنا نعيش داخل فقاعة مغلقة تحصرنا في رؤية واحدة ضيقة فقط!</div>
+      </div>
+    </div>
+
+    <!-- OBSTACLE 4 -->
+    <div class="obstacle-card">
+      <div class="obstacle-header">
+        <div class="obstacle-num">٤</div>
+        <div class="obstacle-title">الاعتماد والخضوع للسلطة الفكرية</div>
+      </div>
+      <div class="obstacle-body">
+        <div class="highlight-box">
+          <strong>📌 تعريف السلطة الفكرية:</strong> هي قبول الأفكار والآراء والمعتقدات من مصادر معينة دون فحص أو نقد، بل الإذعان الكامل لها والتسليم بصحتها مطلقاً.
+        </div>
+        <div class="examples-title">🌟 أنواع ومصادر السلطة الفكرية:</div>
+        <ul class="source-list">
+          <li>👤 <strong>فرد:</strong> الوالدان، المعلم، المشاهير، رجال الدين — شخصيات تحظى بتأثير بالغ في المجتمع.</li>
+          <li>👥 <strong>مجموعة:</strong> جماعات، تيارات سياسية، أحزاب — تضم أعداداً كبيرة وتملك خطاباً قوياً.</li>
+          <li>🏛️ <strong>مؤسسات:</strong> دينية، تعليمية، حقوقية — تملك شرعية مؤسسية وقدراً من الثقة الاجتماعية.</li>
+        </ul>
+        <div class="highlight-box" style="background: linear-gradient(135deg,#FFE0E0,#FFCCD5); border-color:#FF6B8A;">
+          <strong>⚠️ الخطر الجسيم:</strong> الخضوع لهذا المصدر ناتج عن اعتقادنا بأن معرفته تسمو على معرفتنا وأن رأيه هو الحق. <strong>والخضوع الأعمى للسلطة الفكرية يُفقد الطلاب استقلاليتهم الإدراكية وملكتهم النقدية</strong>، ويتركونهم للسلطة الفكرية يفكرون أنفسهم للعادة.
+        </div>
+        <p>الشخص الذي يخضع لسلطة فكرية أعمى لا يُفكر، بل يُنفّذ ويُردد؛ فهو يفقد أهم ما يميز الإنسان: عقله المستقل وقدرته على التساؤل والبحث.</p>
+        <div class="critical-note">⛔ الاستقلالية الفكرية هي ركيزة التفكير النقدي — دون استقلالية لا تفكير نقدي حقيقي!</div>
+      </div>
+    </div>
+
+    <!-- OBSTACLE 5 -->
+    <div class="obstacle-card">
+      <div class="obstacle-header">
+        <div class="obstacle-num">٥</div>
+        <div class="obstacle-title">التعصب</div>
+      </div>
+      <div class="obstacle-body">
+        <div class="highlight-box">
+          <strong>📌 التعريف:</strong> التعصب اعتقاد باطل بأن المرء يمتلك كلَّ الحقيقة، وأن غيره يفتقر إليها. ولذلك فهو على حق دائماً وغيره على باطل.
+        </div>
+        <div class="example-item"><div class="example-icon">🥊</div><div class="example-text"><strong>الاستماتة في الدفاع:</strong> المتعصب يُسخِّر عقله لعقيدته ومعتقداته، ويستميت في الدفاع عنها بكل الوسائل حتى غير المشروعة.</div></div>
+        <div class="example-item"><div class="example-icon">🚪</div><div class="example-text"><strong>الضيق من الحوار:</strong> المتعصب يضيق بالحوار الهادئ والنقاش العلمي، لأن الحوار يعني احتمال وجود رأي آخر صحيح.</div></div>
+        <div class="example-item"><div class="example-icon">⏰</div><div class="example-text"><strong>إضاعة الوقت:</strong> يضيع المتعصب وقته مع الآخرين في جدال بيزنطي عقيم بدلاً من الاستفادة من تبادل الآراء.</div></div>
+        <div class="highlight-box" style="background: linear-gradient(135deg,#FFE0E0,#FFCCD5); border-color:#FF6B8A;">
+          <strong>⚠️ التعصب نقيض مقومات التفكير النقدي الأربعة:</strong>
+          <br>❌ الحرية — يقيّد الإنسان بعقيدته ولا يدعه يُفكر بحرية
+          <br>❌ العقلانية — يحكّم العواطف والانتماء لا المنطق
+          <br>❌ التسامح — يُفرز الكراهية وعدم قبول الآخر
+          <br>❌ اتساع الأفق — يُضيّق الرؤية ويحجب الحقائق الأخرى
+        </div>
+        <div class="critical-note">⛔ المتعصب لا يُفكر — بل يُبرّر؛ فهو يبحث عن أدلة تؤكد ما يؤمن به لا عن الحقيقة!</div>
+      </div>
+    </div>
+
+    <!-- OBSTACLE 6 -->
+    <div class="obstacle-card">
+      <div class="obstacle-header">
+        <div class="obstacle-num">٦</div>
+        <div class="obstacle-title">الأحكام الأخلاقية المتسرعة</div>
+      </div>
+      <div class="obstacle-body">
+        <div class="highlight-box">
+          <strong>📌 التعريف:</strong> الحكم الأخلاقي المتسرع هو تقييم متعجّل لشخص أو شيء أو موقف بأنه (جيد أو سيء، صحيح أو خاطئ) دون تفكير رصين أو تحليل متأنٍّ للحقائق والأدلة.
+        </div>
+        <div class="examples-title">🌟 أمثلة على الأحكام المتسرعة:</div>
+        <div class="example-item"><div class="example-icon">👔</div><div class="example-text"><strong>المظهر الخارجي:</strong> الحكم على الناس استناداً إلى هندامهم أو لباسهم أو مظهرهم الجسدي.</div></div>
+        <div class="example-item"><div class="example-icon">🏠</div><div class="example-text"><strong>البيئة الاجتماعية:</strong> الحكم على شخص بسبب البيئة أو الحي أو المنطقة التي ينتمي إليها.</div></div>
+        <div class="example-item"><div class="example-icon">🤝</div><div class="example-text"><strong>الانتماء الجماعي:</strong> الحكم على شخص بسبب انتمائه لجماعة معينة أو قبيلة أو مذهب أو حزب.</div></div>
+        <div class="highlight-box" style="background: linear-gradient(135deg,#FFE0E0,#FFCCD5); border-color:#FF6B8A;">
+          <strong>⚠️ الأساس الخاطئ للأحكام المتسرعة:</strong> نحن نحكم على الناس المثال على سبيل الحكم، وليس على أساس دراسة متأنية من أدلة واقعية، بل على أساس العاطفة والتحيز والهوى.
+        </div>
+        <div class="highlight-box">
+          <strong>💡 ما يقتضيه التفكير النقدي:</strong> الحكم الصحيح يتطلب دراسة الأدلة الواقعية، والتحليل الموضوعي، واستيعاب السياق الكامل للموقف، قبل إصدار أي تقييم.
+        </div>
+        <div class="critical-note">⛔ الحكم المتسرع يُعمي الطلاب عن رؤية الحقيقة ويقودهم إلى قرارات خاطئة قد تضر بهم وبالآخرين!</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== SUMMARY SECTION ===== -->
+  <div class="section" id="section-summary">
+    <div class="summary-box">
+      <h2>⚡ ملخص العقبات الست — لمراجعة الأخيرة</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="obstacle-num" style="width:36px;height:36px;font-size:0.9rem;margin:0 auto 8px;">١</div>
+          <div class="summary-item-title">الموروث الثقافي</div>
+          <div class="summary-item-key">حصيلة عادات وتقاليد وقيم متوارثة • القبول الأعمى = إدراك انتقائي • يتغافل عن اختلاف المكان والزمان</div>
+        </div>
+        <div class="summary-item">
+          <div class="obstacle-num" style="width:36px;height:36px;font-size:0.9rem;margin:0 auto 8px;">٢</div>
+          <div class="summary-item-title">التفكير الخرافي</div>
+          <div class="summary-item-key">تفسيرات وهمية لظواهر اليومية • ٦ أمثلة: الحذاء، الخرز، المقص، القطة، الملابس، الفنجان</div>
+        </div>
+        <div class="summary-item">
+          <div class="obstacle-num" style="width:36px;height:36px;font-size:0.9rem;margin:0 auto 8px;">٣</div>
+          <div class="summary-item-title">التفكير الأناني</div>
+          <div class="summary-item-key">لا ندرك أنانيتنا • نستخدم معايير نفسية لا عقلانية • "هذا صحيح لأنه يتفق مع رأيي"</div>
+        </div>
+        <div class="summary-item">
+          <div class="obstacle-num" style="width:36px;height:36px;font-size:0.9rem;margin:0 auto 8px;">٤</div>
+          <div class="summary-item-title">الخضوع للسلطة الفكرية</div>
+          <div class="summary-item-key">مصدرها: فرد / مجموعة / مؤسسة • يُفقد الاستقلالية الإدراكية والملكة النقدية</div>
+        </div>
+        <div class="summary-item">
+          <div class="obstacle-num" style="width:36px;height:36px;font-size:0.9rem;margin:0 auto 8px;">٥</div>
+          <div class="summary-item-title">التعصب</div>
+          <div class="summary-item-key">اعتقاد باطل بامتلاك الحقيقة كلها • نقيض: الحرية والعقلانية والتسامح واتساع الأفق</div>
+        </div>
+        <div class="summary-item">
+          <div class="obstacle-num" style="width:36px;height:36px;font-size:0.9rem;margin:0 auto 8px;">٦</div>
+          <div class="summary-item-title">الأحكام الأخلاقية المتسرعة</div>
+          <div class="summary-item-key">تقييم متعجل دون تحليل • بناء على المظهر أو البيئة أو الجماعة • يعتمد العاطفة لا الأدلة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="obstacle-card" style="text-align:center;">
+      <div class="obstacle-title" style="font-size:1.1rem; color:#2C1A00; margin-bottom:14px;">🧠 مقومات التفكير النقدي (الأربعة الأساسية)</div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <span style="background:linear-gradient(135deg,#FFD700,#B8860B);color:#2C1A00;font-weight:900;padding:8px 18px;border-radius:20px;box-shadow:0 0 10px #FFD70066;">🕊️ الحرية</span>
+        <span style="background:linear-gradient(135deg,#FFD700,#B8860B);color:#2C1A00;font-weight:900;padding:8px 18px;border-radius:20px;box-shadow:0 0 10px #FFD70066;">⚖️ العقلانية</span>
+        <span style="background:linear-gradient(135deg,#FFD700,#B8860B);color:#2C1A00;font-weight:900;padding:8px 18px;border-radius:20px;box-shadow:0 0 10px #FFD70066;">🤝 التسامح</span>
+        <span style="background:linear-gradient(135deg,#FFD700,#B8860B);color:#2C1A00;font-weight:900;padding:8px 18px;border-radius:20px;box-shadow:0 0 10px #FFD70066;">🌐 اتساع الأفق</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QUESTIONS SECTION ===== -->
+  <div class="section" id="section-questions">
+    <div class="questions-header">
+      <h2>🎯 بنك أسئلة الفاينل الشامل — 80 سؤالاً تفاعلياً</h2>
+      <p>50 سؤال صح أو خطأ + 30 سؤال اختيار من متعدد | اضغط على كل سؤال للكشف عن الإجابة</p>
+    </div>
+
+    <div class="q-filter">
+      <button class="q-filter-btn active" onclick="filterQ('all')">الكل (80)</button>
+      <button class="q-filter-btn" onclick="filterQ('tf')">صح أو خطأ (50)</button>
+      <button class="q-filter-btn" onclick="filterQ('mc')">اختيار متعدد (30)</button>
+    </div>
+
+    <div id="questions-container"></div>
+  </div>
+
+</div>
+
+<div class="footer-note">✨ مجلد الإنقاذ الذهبي — الفصل السابع: عقبات التفكير النقدي ✨<br>حظاً موفقاً للجميع في الفاينل 🏆</div>
+
+<script>
+// === STARS ===
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${2+Math.random()*4}s;--delay:${Math.random()*5}s;width:${1+Math.random()*3}px;height:${1+Math.random()*3}px;`;
+  starsContainer.appendChild(s);
+}
+
+// === SECTION TOGGLE ===
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// === QUESTIONS DATA ===
+const questions = [
+  // TF 1-50
+  {id:1,type:'tf',text:'الموروث الثقافي لأي مجتمع هو حصيلة العادات والتقاليد والقيم التي تتوارثها الأجيال جيلاً بعد جيل.',answer:'صحيح ✅',explanation:'هذا التعريف الحرفي للموروث الثقافي كما ورد في الكتاب.'},
+  {id:2,type:'tf',text:'القبول الأعمى للموروث الثقافي يؤدي دائماً إلى تفكير نقدي أكثر موضوعية.',answer:'خطأ ❌',explanation:'القبول الأعمى للموروث يؤدي إلى "الإدراك الانتقائي"، وهو عكس الموضوعية تماماً.'},
+  {id:3,type:'tf',text:'التفكير النقدي يتطلب فحص الأدلة والحجج بموضوعية بعيداً عن التحيز للموروث.',answer:'صحيح ✅',explanation:'التفكير النقدي يشترط الموضوعية والنزاهة الفكرية وعدم التعصب للموروث.'},
+  {id:4,type:'tf',text:'الموروث الثقافي لا يتغافل أبداً عن اختلاف المكان والزمان.',answer:'خطأ ❌',explanation:'الكتاب يؤكد أن الموروث كثيراً ما يتغافل عن اختلاف المكان والزمان والمعتقدات.'},
+  {id:5,type:'tf',text:'التفكير الخرافي يقدم تفسيرات ترتبط ارتباطاً أصيلاً بالمشكلة التي يحاول حلها.',answer:'خطأ ❌',explanation:'التعريف الدقيق هو أن التفسيرات الخرافية لا ترتبط ارتباطاً أصيلاً بالمشكلة أو الظاهرة.'},
+  {id:6,type:'tf',text:'وجود الحذاء مقلوباً وربطه بالنحس والمصائب مثال على التفكير الخرافي.',answer:'صحيح ✅',explanation:'هو أحد الأمثلة الستة الواردة في الكتاب على التفكير الخرافي في الحياة اليومية.'},
+  {id:7,type:'tf',text:'تعليق الخرز الأزرق ونثر الملح على العتبة من صور التفكير النقدي الصحيح.',answer:'خطأ ❌',explanation:'هو مثال على التفكير الخرافي، إذ لا ارتباط موضوعي بين هذا الفعل وما يُراد تحقيقه.'},
+  {id:8,type:'tf',text:'الاعتقاد بأن رؤية القطة السوداء تجلب سوء الحظ تفكير خرافي.',answer:'صحيح ✅',explanation:'نعم، هو أحد الأمثلة الخرافية الستة المذكورة في النص.'},
+  {id:9,type:'tf',text:'قراءة الفنجان والكف وسيلة علمية موثوقة للتنبؤ بالمستقبل.',answer:'خطأ ❌',explanation:'قراءة الفنجان والكف مثال على التفكير الخرافي الذي يُقدم تفسيرات وهمية.'},
+  {id:10,type:'tf',text:'اللعب بالمقص وربطه بإثارة الخلافات هو نمط من التفكير الخرافي.',answer:'صحيح ✅',explanation:'هو المثال الثالث من الأمثلة الستة على التفكير الخرافي في الكتاب.'},
+  {id:11,type:'tf',text:'من السهل على الإنسان أن يُدرك أنانية تفكيره بشكل واضح وتلقائي.',answer:'خطأ ❌',explanation:'الكتاب يؤكد أننا لا نستطيع إدراك أنانية تفكيرنا إلا إذا تدربنا على ذلك.'},
+  {id:12,type:'tf',text:'التفكير الأناني يعتمد على المعايير النفسية بدلاً من المعايير العقلانية والموضوعية.',answer:'صحيح ✅',explanation:'هذا هو جوهر الأنانية الفكرية: الحكم بالهوى والنفس لا بالعقل والمنطق.'},
+  {id:13,type:'tf',text:'قول "هذا الرأي صحيح لأنه يتفق مع وجهة نظري" دليل على التفكير العقلاني الموضوعي.',answer:'خطأ ❌',explanation:'هذه الجملة دليل صريح على التفكير الأناني الذي يقبل الرأي لتوافقه مع الهوى لا لصحته.'},
+  {id:14,type:'tf',text:'السلطة الفكرية يمكن أن تكون مصدرها مؤسسات دينية أو تعليمية أو حقوقية.',answer:'صحيح ✅',explanation:'الكتاب يذكر المؤسسات (دينية، تعليمية، حقوقية) كأحد أنواع مصادر السلطة الفكرية.'},
+  {id:15,type:'tf',text:'الخضوع الأعمى للسلطة الفكرية يُعزز الاستقلالية الإدراكية للطلاب.',answer:'خطأ ❌',explanation:'الخضوع الأعمى للسلطة الفكرية يُفقد الإنسان استقلاليته الإدراكية وملكته النقدية.'},
+  {id:16,type:'tf',text:'المشاهير يمكن أن يكونوا مصدراً للسلطة الفكرية التي يخضع لها الفرد.',answer:'صحيح ✅',explanation:'الكتاب يذكر المشاهير ضمن الأفراد الذين يمارسون السلطة الفكرية على الآخرين.'},
+  {id:17,type:'tf',text:'التعصب هو اعتقاد صحيح ومشروع بأن الإنسان يملك كل الحقيقة.',answer:'خطأ ❌',explanation:'التعصب "اعتقاد باطل" بامتلاك الحقيقة كاملة؛ والنص يصفه صراحةً بأنه باطل.'},
+  {id:18,type:'tf',text:'المتعصب يُسخّر عقله لعقيدته ويستميت في الدفاع عنها.',answer:'صحيح ✅',explanation:'هذا وصف الكتاب الحرفي للمتعصب ونمط تعامله مع معتقداته.'},
+  {id:19,type:'tf',text:'التعصب يتوافق مع مبدأ التسامح الذي هو أحد مقومات التفكير النقدي.',answer:'خطأ ❌',explanation:'التعصب نقيض التسامح تماماً، وهو نقيض جميع مقومات التفكير النقدي الأربعة.'},
+  {id:20,type:'tf',text:'اتساع الأفق أحد المقومات الأساسية للتفكير النقدي التي يُناقضها التعصب.',answer:'صحيح ✅',explanation:'الكتاب يذكر اتساع الأفق صراحةً كأحد مقومات التفكير النقدي التي ينقضها التعصب.'},
+  {id:21,type:'tf',text:'الحكم الأخلاقي المتسرع يعتمد على دراسة متأنية للأدلة الواقعية.',answer:'خطأ ❌',explanation:'الحكم المتسرع بطريق التعريف هو ما يصدر دون دراسة متأنية، بل على أساس العاطفة والهوى.'},
+  {id:22,type:'tf',text:'الحكم على الناس بناءً على مظهرهم الخارجي مثال على الأحكام الأخلاقية المتسرعة.',answer:'صحيح ✅',explanation:'المظهر الخارجي أحد الأسس الخاطئة التي يذكرها الكتاب للأحكام المتسرعة.'},
+  {id:23,type:'tf',text:'الانتماء الجماعي للشخص أساس كافٍ لإصدار حكم أخلاقي صحيح ومنصف عليه.',answer:'خطأ ❌',explanation:'الحكم على أساس الانتماء الجماعي مثال على الحكم المتسرع القائم على التحيز لا الأدلة.'},
+  {id:24,type:'tf',text:'التفكير الخرافي يعتمد على ربط الظاهرة بأسباب لا ترتبط بها فعلياً.',answer:'صحيح ✅',explanation:'هذا هو جوهر التعريف؛ الأسباب أو العلل لا ترتبط ارتباطاً أصيلاً بالمشكلة أو الظاهرة.'},
+  {id:25,type:'tf',text:'الأنانية الفكرية تجعل الإنسان يُفسر المعلومات بموضوعية تامة.',answer:'خطأ ❌',explanation:'الأنانية الفكرية تجعله يُفسر المعلومات بطريقة تخدم افتراضاته المسبقة وأهواءه.'},
+  {id:26,type:'tf',text:'الوالدان يمكن أن يكونا مصدراً للسلطة الفكرية التي يخضع لها الأبناء.',answer:'صحيح ✅',explanation:'الكتاب يذكر الوالدين كأول مثال على الأفراد الذين يُشكلون سلطة فكرية.'},
+  {id:27,type:'tf',text:'المتعصب يُشجع على الحوار الهادئ والنقاش العلمي البنّاء.',answer:'خطأ ❌',explanation:'المتعصب يضيق بالحوار، لأن الحوار يعني اعترافاً ضمنياً بإمكان وجود رأي آخر صحيح.'},
+  {id:28,type:'tf',text:'الأنانية الفكرية تُعيق الفرد عن الاعتراف بافتراضاته المتحيزة.',answer:'صحيح ✅',explanation:'الكتاب يؤكد أننا لا نعترف بأنانية افتراضاتنا بطبيعة الحال.'},
+  {id:29,type:'tf',text:'ربط ملابس معينة بالحظ الجيد أو السيء مثال على التفكير النقدي.',answer:'خطأ ❌',explanation:'ربط الملابس بالحظ مثال خرافي لأن لا ارتباط حقيقي بين الملابس والحظ.'},
+  {id:30,type:'tf',text:'التيارات السياسية والأحزاب يمكن أن تكون مصدراً جماعياً للسلطة الفكرية.',answer:'صحيح ✅',explanation:'الكتاب يذكر الجماعات والتيارات السياسية والأحزاب كأمثلة على المصادر الجماعية للسلطة الفكرية.'},
+  {id:31,type:'tf',text:'الإدراك الانتقائي يعني رؤية الأمور بشكل شامل ومتوازن.',answer:'خطأ ❌',explanation:'الإدراك الانتقائي يعني رؤية فقط ما نريد رؤيته وتجاهل ما يخالف معتقداتنا.'},
+  {id:32,type:'tf',text:'التفكير النقدي يتطلب أن نعترف بأنانية تفكيرنا وأن نتدرب على كشفها.',answer:'صحيح ✅',explanation:'الكتاب يقول إننا لا ندرك أنانيتنا إلا إذا تدربنا على ذلك، وهذا شرط للتفكير الناقد.'},
+  {id:33,type:'tf',text:'الحكم المتسرع يعتمد على العاطفة والتحيز بدلاً من الدراسة الموضوعية.',answer:'صحيح ✅',explanation:'هذا وصف الكتاب الصريح لأساس الأحكام الأخلاقية المتسرعة.'},
+  {id:34,type:'tf',text:'الحرية والعقلانية والتسامح واتساع الأفق كلها من مقومات التعصب.',answer:'خطأ ❌',explanation:'هذه المقومات الأربعة هي مقومات التفكير النقدي، وهي نقيض التعصب تماماً.'},
+  {id:35,type:'tf',text:'الشخص الذي يقبل الموروث الثقافي بعيون ناقدة يُعدّ مفكراً نقدياً.',answer:'صحيح ✅',explanation:'قبول الموروث مع فحصه وتمحيصه بموضوعية هو ما يتوافق مع التفكير النقدي.'},
+  {id:36,type:'tf',text:'السلطة الفكرية دائماً فردية ولا يمكن أن تكون مؤسسية.',answer:'خطأ ❌',explanation:'السلطة الفكرية يمكن أن تكون فرداً أو مجموعة أو مؤسسات دينية وتعليمية وحقوقية.'},
+  {id:37,type:'tf',text:'الأنانية الفكرية تُضعف قدرة الشخص على تقييم الحجج بموضوعية.',answer:'صحيح ✅',explanation:'الأنانية تجعله يُقيّم الحجج بناءً على مدى توافقها مع هواه لا بناءً على منطقها.'},
+  {id:38,type:'tf',text:'المتعصب قادر على الانفتاح على الحقائق التي تتعارض مع معتقداته.',answer:'خطأ ❌',explanation:'المتعصب يستميت في الدفاع عن معتقداته ويضيق بالحوار، أي أنه مغلق لا منفتح.'},
+  {id:39,type:'tf',text:'الحكم على شخص بسبب بيئته أو حيّه مثال على الأحكام الأخلاقية المتسرعة.',answer:'صحيح ✅',explanation:'الكتاب يذكر البيئة الاجتماعية صراحةً كأحد الأسس الخاطئة للحكم المتسرع.'},
+  {id:40,type:'tf',text:'التفكير الخرافي يستخدم الأسلوب العلمي في تفسير الظواهر اليومية.',answer:'خطأ ❌',explanation:'التفكير الخرافي يعتمد تفسيرات وهمية لا ارتباط لها بالظواهر، وهو نقيض المنهج العلمي.'},
+  {id:41,type:'tf',text:'قبول رأي شخص فقط لأنه ينتمي لمجموعتنا مثال على الأنانية الفكرية والتقليد الأعمى.',answer:'صحيح ✅',explanation:'الكتاب يذكر التقليد الأعمى مثالاً على الأنانية الفكرية التي تقبل الرأي للانتماء لا للحقيقة.'},
+  {id:42,type:'tf',text:'الاستقلالية الإدراكية تُقوّى بالخضوع الأعمى للسلطة الفكرية.',answer:'خطأ ❌',explanation:'الخضوع الأعمى يُفقد الاستقلالية الإدراكية، ولا يُقويها.'},
+  {id:43,type:'tf',text:'التفكير النقدي يتعارض مع الأحكام المستندة إلى العاطفة وحدها.',answer:'صحيح ✅',explanation:'التفكير النقدي يشترط الموضوعية والأدلة الواقعية، لا العاطفة والهوى.'},
+  {id:44,type:'tf',text:'الموروث الثقافي يُسهم إيجابياً في الحفاظ على هوية وتاريخية المجتمع.',answer:'صحيح ✅',explanation:'الكتاب يعترف بهذه الأهمية، لكن يُحذّر من القبول الأعمى له دون نقد.'},
+  {id:45,type:'tf',text:'المتعصب لا يُضيع وقته في جدال عقيم مع الآخرين.',answer:'خطأ ❌',explanation:'الكتاب يذكر أن المتعصب يضيع وقته في جدال بيزنطي لا طائل منه بدلاً من الاستفادة من الحوار.'},
+  {id:46,type:'tf',text:'الأحكام المتسرعة تُبنى على أدلة واقعية وتحليل منطقي معمّق.',answer:'خطأ ❌',explanation:'الأحكام المتسرعة تُبنى على العاطفة والتحيز والهوى لا على الأدلة الواقعية.'},
+  {id:47,type:'tf',text:'التفكير الأناني يؤدي إلى "فقاعة" فكرية تحصر الشخص في رؤية ضيقة.',answer:'صحيح ✅',explanation:'الأنانية الفكرية تمنع الشخص من رؤية وجهات النظر الأخرى، مما يخلق رؤية أحادية محدودة.'},
+  {id:48,type:'tf',text:'العقلانية أحد المقومات الأساسية للتفكير النقدي التي ينتهكها التعصب.',answer:'صحيح ✅',explanation:'العقلانية مقوّم أساسي للتفكير النقدي يتعارض مع التعصب الذي يُحكّم الانتماء لا المنطق.'},
+  {id:49,type:'tf',text:'الفرد الذي يخضع لسلطة فكرية أعمى يحتفظ بملكته النقدية كاملة.',answer:'خطأ ❌',explanation:'الخضوع الأعمى يُفقد الملكة النقدية بالكامل، فالشخص يُردد لا يُفكر.'},
+  {id:50,type:'tf',text:'الإدراك الانتقائي نتيجة محتملة للقبول الأعمى بالموروث الثقافي.',answer:'صحيح ✅',explanation:'الكتاب يقول صراحةً إن القبول الأعمى للموروث يُفضي إلى الإدراك الانتقائي.'},
+
+  // MC 51-80
+  {id:51,type:'mc',text:'ما الذي يُعرَّف بأنه "حصيلة العادات والتقاليد والقيم المتعارف عليها والتي تتوارثها الأجيال جيلاً بعد جيل"؟',options:['أ) التفكير الخرافي','ب) الموروث الثقافي','ج) السلطة الفكرية','د) التعصب'],answer:'ب) الموروث الثقافي ✅',explanation:'هذا هو التعريف الحرفي للموروث الثقافي كما ورد في الفصل السابع.'},
+  {id:52,type:'mc',text:'ما الذي يؤدي إليه القبول الأعمى للموروث الثقافي وفق النص؟',options:['أ) التفكير النقدي السليم','ب) التسامح الفكري','ج) الإدراك الانتقائي','د) الحرية الفكرية'],answer:'ج) الإدراك الانتقائي ✅',explanation:'النص يصرّح بأن القبول الأعمى للموروث يُفضي إلى الإدراك الانتقائي.'},
+  {id:53,type:'mc',text:'كم عدد الأمثلة الواردة في النص على التفكير الخرافي في الحياة اليومية؟',options:['أ) ثلاثة','ب) أربعة','ج) خمسة','د) ستة'],answer:'د) ستة ✅',explanation:'النص يذكر ستة أمثلة: الحذاء، الخرز والملح، المقص، القطة، الملابس، قراءة الفنجان والكف.'},
+  {id:54,type:'mc',text:'أيٌّ من الآتي ليس من مصادر السلطة الفكرية التي ذكرها الكتاب؟',options:['أ) الوالدان','ب) المؤسسات الدينية','ج) الأصدقاء من نفس العمر','د) التيارات السياسية'],answer:'ج) الأصدقاء من نفس العمر ✅',explanation:'المصادر المذكورة هي: الفرد (الوالدان، المعلم، المشاهير، رجال الدين)، والمجموعات، والمؤسسات. الأقران لم يُذكروا.'},
+  {id:55,type:'mc',text:'ما المثال الذي يُضربه الكتاب على التفكير الأناني؟',options:['أ) "هذا صحيح لأن الدليل يثبته"','ب) "هذا صحيح لأنه يتفق مع وجهة نظري"','ج) "هذا صحيح لأن الأغلبية تقوله"','د) "هذا صحيح لأن العلم يؤكده"'],answer:'ب) "هذا صحيح لأنه يتفق مع وجهة نظري" ✅',explanation:'هذا هو المثال الحرفي الوارد في النص على التفكير الأناني.'},
+  {id:56,type:'mc',text:'ما أحد مقومات التفكير النقدي التي يُناقضها التعصب وفق الكتاب؟',options:['أ) العاطفة','ب) الانتماء','ج) التسامح','د) الحماسة'],answer:'ج) التسامح ✅',explanation:'الكتاب يذكر أن التعصب نقيض: الحرية، العقلانية، التسامح، واتساع الأفق.'},
+  {id:57,type:'mc',text:'ما الذي تفقده عند الخضوع الأعمى للسلطة الفكرية؟',options:['أ) الذاكرة الجيدة','ب) الاستقلالية الإدراكية والملكة النقدية','ج) القدرة على الحفظ','د) المهارات الاجتماعية'],answer:'ب) الاستقلالية الإدراكية والملكة النقدية ✅',explanation:'هذا ما يُصرّح به الكتاب: الخضوع الأعمى يُفقد الاستقلالية الإدراكية والملكة النقدية.'},
+  {id:58,type:'mc',text:'أيٌّ من الآتي مثال على الحكم الأخلاقي المتسرع؟',options:['أ) الحكم بعد دراسة سيرة الشخص كاملاً','ب) الحكم بعد مقابلة متعمقة','ج) الحكم على شخص بسبب مظهره','د) الحكم بعد تحليل الأدلة الموضوعية'],answer:'ج) الحكم على شخص بسبب مظهره ✅',explanation:'الحكم على أساس المظهر مثال صريح في الكتاب على الأحكام الأخلاقية المتسرعة.'},
+  {id:59,type:'mc',text:'ما العقبة التي وُصفت بأنها "اعتقاد باطل بأن المرء يملك كل الحقيقة"؟',options:['أ) الموروث الثقافي','ب) التفكير الخرافي','ج) التعصب','د) الأنانية الفكرية'],answer:'ج) التعصب ✅',explanation:'هذا التعريف الحرفي للتعصب كما ورد في الفصل السابع.'},
+  {id:60,type:'mc',text:'ما الفرق الجوهري بين التفكير الخرافي والتفكير العلمي؟',options:['أ) التفكير العلمي يعتمد الأسطورة','ب) التفكير الخرافي يربط الأسباب ارتباطاً حقيقياً','ج) التفكير الخرافي يُقدم تفسيرات لا ترتبط فعلياً بالظاهرة','د) لا فرق بينهما'],answer:'ج) التفكير الخرافي يُقدم تفسيرات لا ترتبط فعلياً بالظاهرة ✅',explanation:'جوهر التعريف: الأسباب لا ترتبط ارتباطاً أصيلاً بالمشكلة أو الظاهرة.'},
+  {id:61,type:'mc',text:'كم عدد عقبات التفكير النقدي الواردة في الفصل السابع؟',options:['أ) أربع','ب) خمس','ج) ست','د) سبع'],answer:'ج) ست ✅',explanation:'العقبات الست هي: الموروث الثقافي، التفكير الخرافي، الأنانية، السلطة الفكرية، التعصب، الأحكام المتسرعة.'},
+  {id:62,type:'mc',text:'ما اللقب الجانبي الذي يُطلق على ضحية الموروث الثقافي الذي يقبله بلا نقد؟',options:['أ) المشكك الدائم','ب) المقلّد: جسد بلا رأس','ج) الفيلسوف الحكيم','د) العالم المتعصب'],answer:'ب) المقلّد: جسد بلا رأس ✅',explanation:'هذا العنوان الجانبي الوارد في الكتاب لوصف من يقبل الموروث بلا تفكير نقدي.'},
+  {id:63,type:'mc',text:'أيٌّ من الأنماط الآتية يُعدّ تفكيراً أنانياً؟',options:['أ) قبول الفكرة لقوة دليلها','ب) رفض الفكرة لضعف حجتها','ج) قبول المعلومة لتوافقها مع افتراضاتنا','د) البحث عن أدلة مضادة لمعتقداتنا'],answer:'ج) قبول المعلومة لتوافقها مع افتراضاتنا ✅',explanation:'هذا جوهر الأنانية الفكرية: نقبل ما يتوافق مع هواءنا وأفكارنا المسبقة.'},
+  {id:64,type:'mc',text:'ما الذي يتغافل عنه الموروث الثقافي وفق الكتاب؟',options:['أ) التاريخ فقط','ب) المستقبل فقط','ج) اختلاف المكان والزمان والمعتقدات','د) اختلاف الجنس والسن فقط'],answer:'ج) اختلاف المكان والزمان والمعتقدات ✅',explanation:'الكتاب يذكر هذه العوامل الثلاثة تحديداً كمجالات يتغافل عنها الموروث.'},
+  {id:65,type:'mc',text:'ما الذي يُميّز الحكم العادل من الحكم الأخلاقي المتسرع؟',options:['أ) الاعتماد على العاطفة','ب) الاعتماد على الهوى','ج) التحيز المسبق','د) الدراسة المتأنية للأدلة الواقعية'],answer:'د) الدراسة المتأنية للأدلة الواقعية ✅',explanation:'الكتاب يُقابل بين الحكم المتسرع القائم على العاطفة، والحكم السليم القائم على دراسة الأدلة.'},
+  {id:66,type:'mc',text:'ما أنواع مصادر السلطة الفكرية الثلاثة التي يذكرها الكتاب؟',options:['أ) فرد، مجموعة، مؤسسة','ب) أسرة، مدرسة، دولة','ج) كتاب، تلفاز، إنترنت','د) دين، سياسة، ثقافة'],answer:'أ) فرد، مجموعة، مؤسسة ✅',explanation:'الكتاب يُصنّف مصادر السلطة الفكرية إلى ثلاثة أنواع: الفرد، المجموعة، المؤسسة.'},
+  {id:67,type:'mc',text:'ما علاقة التعصب بالحرية بوصفها مقوّماً للتفكير النقدي؟',options:['أ) التعصب يُعزز الحرية','ب) التعصب محايد تجاه الحرية','ج) التعصب نقيض الحرية','د) التعصب يتوافق مع الحرية أحياناً'],answer:'ج) التعصب نقيض الحرية ✅',explanation:'الكتاب يقول صراحةً إن التعصب نقيض مقومات التفكير النقدي: الحرية والعقلانية والتسامح واتساع الأفق.'},
+  {id:68,type:'mc',text:'أيٌّ من الخيارات لا يُعدّ من الأمثلة الستة على التفكير الخرافي في الكتاب؟',options:['أ) الحذاء المقلوب','ب) اللعب بالمقص','ج) العطاس ثلاث مرات','د) قراءة الفنجان والكف'],answer:'ج) العطاس ثلاث مرات ✅',explanation:'الأمثلة الستة هي: الحذاء، الخرز، المقص، القطة، الملابس، الفنجان. العطاس غير مذكور.'},
+  {id:69,type:'mc',text:'ما النتيجة المباشرة لعدم قدرة الشخص على إدراك أنانية تفكيره؟',options:['أ) تحسين مهاراته النقدية','ب) الاعتراف بتحيزاته','ج) استخدام المعايير النفسية بدلاً من العقلانية','د) تقوية موضوعيته'],answer:'ج) استخدام المعايير النفسية بدلاً من العقلانية ✅',explanation:'الكتاب يقول إن السبب في الأنانية أننا نستخدم المعايير النفسية وليس العقلانية.'},
+  {id:70,type:'mc',text:'ما مقومات التفكير النقدي الأربعة كما وردت في النص؟',options:['أ) العلم والمنطق والتجربة والذاكرة','ب) الحرية والعقلانية والتسامح واتساع الأفق','ج) الذكاء والسرعة والدقة والإبداع','د) الحفظ والفهم والتطبيق والتحليل'],answer:'ب) الحرية والعقلانية والتسامح واتساع الأفق ✅',explanation:'هذه المقومات الأربعة مذكورة حرفياً في النص كنقيض للتعصب.'},
+  {id:71,type:'mc',text:'أيٌّ من الآتي يُمثّل موقف المتعصب من الحوار؟',options:['أ) يُرحّب بالحوار لأنه يُنضج أفكاره','ب) يُشجع الحوار لأنه يكشف الحقيقة','ج) يضيق بالحوار ويستميت في رأيه','د) يُعلق حكمه حتى يسمع الرأي الآخر'],answer:'ج) يضيق بالحوار ويستميت في رأيه ✅',explanation:'الكتاب يصف المتعصب بأنه يستميت في الدفاع عن عقيدته ويضيق بالحوار.'},
+  {id:72,type:'mc',text:'ما الذي يجعل الحكم على شخص بسبب بيئته مثالاً على الحكم المتسرع؟',options:['أ) أنه يعتمد على الدليل العلمي','ب) أنه يعتمد على دراسة شاملة','ج) أنه يعتمد على التحيز والهوى لا الأدلة','د) أنه يُفيد في صنع القرار الصحيح'],answer:'ج) أنه يعتمد على التحيز والهوى لا الأدلة ✅',explanation:'الكتاب يُصنّف الحكم على أساس البيئة ضمن الأحكام المبنية على العاطفة والتحيز لا الأدلة.'},
+  {id:73,type:'mc',text:'ما الدرس الذي تعلّمه العقبة "الاعتماد على السلطة الفكرية"؟',options:['أ) ثق بكل من هو أكبر منك','ب) تحقق من المعلومات وفكّر باستقلالية','ج) لا تقرأ إلا ما توافق عليه السلطة','د) السلطة دائماً على صواب'],answer:'ب) تحقق من المعلومات وفكّر باستقلالية ✅',explanation:'المغزى هو ضرورة الاستقلالية الإدراكية وعدم الخضوع الأعمى لأي مصدر.'},
+  {id:74,type:'mc',text:'ما الفرق بين الموروث الثقافي الإيجابي وسلبياته وفق الكتاب؟',options:['أ) لا فرق، الموروث دائماً ضار','ب) يُسهم في حفظ الهوية لكن القبول الأعمى له يُفضي إلى الإدراك الانتقائي','ج) الموروث دائماً نافع دون أي سلبيات','د) الموروث يُضعف الهوية الثقافية'],answer:'ب) يُسهم في حفظ الهوية لكن القبول الأعمى له يُفضي إلى الإدراك الانتقائي ✅',explanation:'الكتاب يعترف بالدور الإيجابي للموروث لكن يُحذّر من القبول الأعمى له.'},
+  {id:75,type:'mc',text:'لماذا يُسمى التفكير الأناني بهذا الاسم؟',options:['أ) لأن الشخص يُفكر لمصلحة غيره فقط','ب) لأن الشخص يُفكر بما يخدمه هو ويوافق هواه','ج) لأنه يُفيد المجتمع بأكمله','د) لأنه يعتمد على المنطق الصارم'],answer:'ب) لأن الشخص يُفكر بما يخدمه هو ويوافق هواه ✅',explanation:'جوهر الأنانية الفكرية هو توجيه التفكير نحو خدمة الذات والهوى لا الحقيقة.'},
+  {id:76,type:'mc',text:'ما النمط من التفكير الذي "يضيع وقته في جدال بيزنطي" مع الآخرين؟',options:['أ) التفكير الإبداعي','ب) التفكير التأملي','ج) التعصب','د) التفكير الاستراتيجي'],answer:'ج) التعصب ✅',explanation:'الكتاب يذكر أن المتعصب يضيع وقته في جدال بيزنطي لا طائل منه.'},
+  {id:77,type:'mc',text:'ما العقبة التي تُفقد الشخص ملكته النقدية وتجعله يُردد بدلاً من أن يُفكر؟',options:['أ) التفكير الخرافي','ب) الأحكام المتسرعة','ج) الخضوع للسلطة الفكرية','د) الموروث الثقافي'],answer:'ج) الخضوع للسلطة الفكرية ✅',explanation:'الكتاب يقول إن الخضوع الأعمى للسلطة الفكرية يُفقد الملكة النقدية ويجعل الشخص يُردد ولا يُفكر.'},
+  {id:78,type:'mc',text:'ما أدق توصيف للحكم الأخلاقي المتسرع؟',options:['أ) تقييم مبني على تحليل دقيق للأدلة','ب) تقييم متعجل دون تفكير أو تحليل مبني على العاطفة والتحيز','ج) تقييم يأخذ بعين الاعتبار السياق الكامل','د) تقييم مبني على معايير علمية محددة'],answer:'ب) تقييم متعجل دون تفكير أو تحليل مبني على العاطفة والتحيز ✅',explanation:'هذا هو التعريف الجامع المانع للحكم الأخلاقي المتسرع كما ورد في الكتاب.'},
+  {id:79,type:'mc',text:'أيٌّ من الخيارات يُمثّل تطبيقاً صحيحاً للتفكير النقدي في مواجهة العقبات الست؟',options:['أ) قبول كل الموروث بلا سؤال','ب) الإيمان بالخرافات لأنها تريح النفس','ج) فحص الأدلة والحجج بموضوعية بعيداً عن الهوى','د) الخضوع الكامل للسلطة الفكرية المحيطة'],answer:'ج) فحص الأدلة والحجج بموضوعية بعيداً عن الهوى ✅',explanation:'هذا هو جوهر التفكير النقدي: الموضوعية وفحص الأدلة بعيداً عن التحيز.'},
+  {id:80,type:'mc',text:'ما العلاقة الجامعة بين العقبات الست للتفكير النقدي؟',options:['أ) كلها تُساعد على الوصول إلى الحقيقة','ب) كلها أنماط تحول دون الموضوعية والتفكير المستقل والسليم','ج) كلها أساليب علمية معتمدة في البحث','د) لا علاقة بينها وهي مستقلة تماماً'],answer:'ب) كلها أنماط تحول دون الموضوعية والتفكير المستقل والسليم ✅',explanation:'القاسم المشترك بين العقبات الست هو أنها جميعاً تحول دون التفكير النقدي الحر والموضوعي.'},
+];
+
+let revealedCount = 0;
+let currentFilter = 'all';
+
+function renderQuestions(filter) {
+  currentFilter = filter;
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  const filtered = filter === 'all' ? questions : questions.filter(q => q.type === filter);
+  
+  filtered.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `qcard-${q.id}`;
+    card.dataset.revealed = 'false';
+    
+    let optionsHtml = '';
+    if (q.type === 'mc') {
+      optionsHtml = `<div class="q-options">${q.options.map(o => `<div class="q-option">${o}</div>`).join('')}</div>`;
+    } else {
+      optionsHtml = `<div class="q-options"><div class="q-option">✅ صحيح</div><div class="q-option">❌ خطأ</div></div>`;
+    }
+    
+    card.innerHTML = `
+      <div class="q-top">
+        <span class="q-num">س${q.id}</span>
+        <span class="q-type-badge ${q.type}">${q.type === 'tf' ? '🔵 صح / خطأ' : '🟢 اختيار متعدد'}</span>
+        <div class="q-text">${q.text}</div>
+      </div>
+      ${optionsHtml}
+      <button class="reveal-btn" onclick="revealAnswer(${q.id})">اكشف الإجابة النموذجية 🔑</button>
+      <div class="answer-box" id="ans-${q.id}">
+        <div class="answer-label">✅ الإجابة النموذجية:</div>
+        <div class="answer-correct">${q.answer}</div>
+        <div class="answer-explanation">💡 <strong>التوضيح:</strong> ${q.explanation}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function revealAnswer(id) {
+  const ansBox = document.getElementById(`ans-${id}`);
+  const card = document.getElementById(`qcard-${id}`);
+  if (card.dataset.revealed === 'false') {
+    ansBox.classList.add('visible');
+    card.dataset.revealed = 'true';
+    revealedCount++;
+    updateProgress();
+    const btn = card.querySelector('.reveal-btn');
+    btn.textContent = '✅ تم الكشف عن الإجابة';
+    btn.style.background = 'linear-gradient(135deg, #4CAF50, #2E7D32)';
+    btn.style.color = '#fff';
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((revealedCount / 80) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${revealedCount} / 80 سؤال تم كشف إجابته`;
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+function filterQ(type) {
+  document.querySelectorAll('.q-filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderQuestions(type);
+}
+
+// Init
+renderQuestions('all');
+</script>
+</body>
+</html>
